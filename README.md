@@ -5,7 +5,7 @@ Plant Disease Detection Using Hybrid CNN and Stacking Ensemble
 
 This branch contains the upload-based Streamlit dashboard. For the version with built-in sample photos, see [main](https://github.com/himangshu-22/Plant-Disease-Detection/tree/main).
 
-The app combines features from ResNet50, DenseNet121 and MobileNetV2 and uses an existing stacking classifier to predict leaf conditions. The classifier credit is preserved in [app.py](app.py).
+The app combines features from ResNet50, DenseNet121 and MobileNetV2 and uses an existing stacking classifier to predict leaf conditions. 
 
 Technologies Used
 -----------------
