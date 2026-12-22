@@ -1,4 +1,3 @@
-"""Leaf screening demo, adapted from the Hia Kalita classifier in the repository history."""
 from io import BytesIO
 import json
 import os
