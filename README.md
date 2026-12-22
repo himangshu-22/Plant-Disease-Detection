@@ -1,15 +1,14 @@
+Plant Disease Detection Using Hybrid CNN and Stacking Ensemble
+==============================================================
 
-# Plant Disease Detection Using Hybrid CNN and Stacking Ensemble
+[Open the live demo](https://himangshu-plant-disease-detection.streamlit.app/) · [Current dashboard and screenshots](https://github.com/himangshu-22/Plant-Disease-Detection/tree/main/screenshots) · [Trained model](https://huggingface.co/himangshu-22/Plant-Disease-Detection-Model)
 
-## About the Project
+This branch contains the upload-based Streamlit dashboard. For the version with built-in sample photos, see [main](https://github.com/himangshu-22/Plant-Disease-Detection/tree/main).
 
-This project was developed to identify plant diseases using leaf images. Our main objective was to combine features from different CNN architectures and use a stacking ensemble classifier for disease prediction.
+The app combines features from ResNet50, DenseNet121 and MobileNetV2 and uses an existing stacking classifier to predict leaf conditions. The classifier credit is preserved in [app.py](app.py).
 
-We used ResNet50, DenseNet121 and MobileNetV2 for feature extraction. The extracted features are combined, scaled and passed to the trained classifier.
-
-We also developed a simple web application using Streamlit where users can upload a leaf image and view the predicted disease along with its class probabilities.
-
-## Technologies Used
+Technologies Used
+-----------------
 
 - Python
 - TensorFlow
@@ -21,13 +20,15 @@ We also developed a simple web application using Streamlit where users can uploa
 - Streamlit
 - Hugging Face Hub
 
-## Dataset
+Dataset
+-------
 
-We used the PlantVillage and PlantDoc datasets for this project. Dataset preparation, augmentation, balancing and splitting were carried out before training.
+The training pipeline uses PlantVillage and PlantDoc images. Dataset preparation, augmentation, balancing and splitting were carried out before training.
 
 The datasets and extracted feature files are not included in this repository due to their large size.
 
-## Methodology
+Methodology
+-----------
 
 1. Collection and preprocessing of leaf images.
 2. Feature extraction using ResNet50, DenseNet121 and MobileNetV2.
@@ -36,7 +37,8 @@ The datasets and extracted feature files are not included in this repository due
 5. Classification using a stacking ensemble model.
 6. Disease prediction through the Streamlit application.
 
-## Application Features
+Application Features
+--------------------
 
 - Upload leaf images in JPG, JPEG or PNG format.
 - Basic leaf image validation using green pixel ratio.
@@ -44,29 +46,21 @@ The datasets and extracted feature files are not included in this repository due
 - Display of class probabilities.
 - Automatic model downloading from Hugging Face when the local model is unavailable.
 
-## Screenshots
-
-### Application Dashboard
-
-![Dashboard](screenshots/dashboard.png)
-
-### Disease Prediction and Class Probabilities
-
-![Prediction Results](screenshots/probabilities.png)
-
-## Trained Model
+Trained Model
+-------------
 
 The trained stacking ensemble model is approximately 405 MB. Due to GitHub's file size limit, the model is hosted separately on Hugging Face.
 
 Model link:
 
-https://huggingface.co/Hiakalita-77/Plant-Disease-Detection-Model
+https://huggingface.co/himangshu-22/Plant-Disease-Detection-Model
 
 Model file: `plant_hybrid_stacking.pkl`
 
 The application uses the local model if it is available. Otherwise, it downloads the model from Hugging Face.
 
-## Project Structure
+Project Structure
+-----------------
 
 ```text
 Plant-Disease-Detection/
@@ -81,19 +75,17 @@ Plant-Disease-Detection/
 ├── scaler.pkl
 ├── pca.pkl
 ├── requirements.txt
-├── screenshots/
-│   ├── dashboard.png
-│   └── probabilities.png
 ├── .gitignore
 └── README.md
 ```
 
-## How to Run the Project
+How to Run the Project
+----------------------
 
 Clone the repository:
 
 ```bash
-git clone https://github.com/hiakalita-77/Plant-Disease-Detection.git
+git clone --branch live-demo https://github.com/himangshu-22/Plant-Disease-Detection.git
 ```
 
 Open the project directory:
@@ -123,32 +115,15 @@ An internet connection is required during the first run if the trained model and
 The project was developed and tested locally using Python 3.10.11.
 
 
-## Live Application
-
-The application is deployed on Streamlit Cloud, and the trained model is hosted on Hugging Face.
-
-[Live Demo](https://plant-disease-detection-hia1.streamlit.app/)
-
-[Trained Model](https://huggingface.co/Hiakalita-77/Plant-Disease-Detection-Model)
-
-## Future Scope
+Future Scope
+------------
 
 - Improve disease classification performance.
 - Reduce model size and prediction time.
 - Include more plant species and disease categories.
 - Improve leaf image validation.
-- Make the application accessible online.
 
-## Conclusion
+Limitations
+-----------
 
-Through this project, we explored the use of different CNN architectures for feature extraction and ensemble learning for plant disease classification. We also developed a simple interface to make disease prediction easier for users.
-
-This project was developed for academic purposes. The predictions should not be considered a substitute for professional agricultural advice.
-
-## Author
-
-Hia Kalita
-
-B.Tech in Information Technology
-
-North Eastern Hill University, Shillong
+A high score describes a single image and does not establish overall model accuracy. Confirm suspected disease with an agricultural specialist before choosing treatment.
