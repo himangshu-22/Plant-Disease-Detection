@@ -88,7 +88,3 @@ Open the local URL printed in the terminal. Keep `scaler.pkl` and `label_encoder
 
 **First prediction.** If `plant_hybrid_stacking.pkl` is missing, the app downloads it from [Hugging Face](https://huggingface.co/himangshu-22/Plant-Disease-Detection-Model). Keras may also download the ImageNet weights. The app caches the models for subsequent predictions.
 
-Credits
--------
-
-[Himangshu Das](https://github.com/himangshu-22) maintains this Streamlit dashboard and live demo. The dashboard builds on Hia Kalita’s classification pipeline.
