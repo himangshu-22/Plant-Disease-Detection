@@ -1,42 +1,102 @@
-# Plant disease screening
+Plant Disease Detection
+=======================
 
-Upload a JPEG or PNG of one leaf and select **Analyse leaf**. The dashboard displays the classifier's decision alongside the three highest class scores. Expand the table for all scores or download a JSON report.
+[![Open live demo](https://img.shields.io/badge/Live%20Demo-Streamlit-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white)](https://himangshu-plant-disease-detection.streamlit.app/)
 
-## Run on Windows
+A Python and Streamlit dashboard for screening apple, grape, potato and tomato leaves. The dashboard shows a leaf photo alongside the model’s prediction and the three highest class scores.
 
-From the project folder in CMD, with the existing virtual environment installed, run
+Try the demo
+------------
 
-```bat
-.venv\\Scripts\\python.exe -m streamlit run app.py
+1. Open the [live dashboard](https://himangshu-plant-disease-detection.streamlit.app/) and select **Try a sample**.
+2. Choose **Apple Healthy** and click **Analyse leaf**.
+3. Switch to **Apple Scab** and click **Analyse leaf** again. Compare both predictions under **Recent results**.
+
+You can also try **Potato Early Blight** and **Tomato Bacterial Spot**, or select **Upload my own** to test a new photo. You do not need to download a dataset.
+
+The four examples were selected for demonstration. They show how the app works. Measuring accuracy requires a separate, representative set of labelled photos.
+
+Features
+--------
+
+- Preview a JPEG or PNG image and check its dimensions.
+- Get a warning if the photo is small or contains very little green.
+- Compare the top three predictions and expand **All classes** to view all 21 scores.
+- Review the last 10 distinct photos analysed in the current session.
+- Download a JSON report with the image ID, prediction and class scores.
+
+Tech stack
+----------
+
+- Python and Streamlit for the web application
+- Pillow and NumPy for image processing
+- TensorFlow and Keras for feature extraction
+- Scikit-learn and Joblib for classification and model loading
+- Hugging Face Hub for model hosting
+
+<!--
+To include your screenshots, add the three images to the screenshots folder using the filenames below.
+Then remove these instructions and the surrounding comment markers.
+
+Application Screenshots
+-----------------------
+
+**Main Dashboard**
+
+![Dashboard with the sample selector](screenshots/dashboard.png)
+
+**Leaf Analysis**
+
+![Leaf preview and top three model scores](screenshots/prediction.png)
+
+**Recent Results**
+
+![Prediction history for multiple leaf photos](screenshots/history.png)
+-->
+
+Run locally
+-----------
+
+Clone the repository and open the project folder.
+
+```bash
+git clone https://github.com/himangshu-22/Plant-Disease-Detection.git
+cd Plant-Disease-Detection
 ```
 
-For a new environment, first run
+**Windows Command Prompt**
 
 ```bat
-py -3.11 -m venv .venv
-.venv\\Scripts\\python.exe -m pip install -r requirements.txt
+py -3.11 -m venv .venv311
+.venv311\Scripts\activate.bat
+python -m pip install -r requirements.txt
+python -m streamlit run app.py
 ```
 
-Keep the original scaler.pkl and label\_encoder.pkl beside app.py. The app uses plant\_hybrid\_stacking.pkl locally when available and otherwise downloads it from the [model repository](https://huggingface.co/Hiakalita-77/Plant-Disease-Detection-Model). The first run may also download ImageNet weights. Only run with trusted model files because loading pickle files can execute code.
+**macOS and Linux**
 
-## How it works
+```bash
+python3.11 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+python -m streamlit run app.py
+```
 
-ResNet50, DenseNet121 and MobileNetV2 each process a 224 × 224 version of the photo. The app combines their feature vectors, applies the fitted scaler and passes the result to a stacking classifier. It decodes the prediction separately and maps each score using the classifier's class order before sorting.
+Open the local URL printed in the terminal. Keep `scaler.pkl` and `label_encoder.pkl` beside `app.py`. On the first prediction, the app downloads the [trained classifier](https://huggingface.co/himangshu-22/Plant-Disease-Detection-Model) if `plant_hybrid_stacking.pkl` is missing. It may also download pretrained network weights.
 
-## Dashboard changes
+How predictions work
+--------------------
 
-* Preview with orientation correction, dimensions and a 20 megapixel limit.
-* Warnings for low resolution and little green colour. These checks cannot verify that the subject is a leaf.
-* Ranked scores, a full table and a JSON export with an image fingerprint, prediction and scores from 0 to 1.
-* Session history for ten distinct images. Uploading the same photo restores its result while retained. Clear results removes the session records.
+The app resizes each photo to 224 × 224 pixels. ResNet50, DenseNet121 and MobileNetV2 each extract features from the image. The app combines and scales those features, then passes them to a stacking classifier. The classifier receives image features only. The sample filename supplies the dropdown label.
 
-## Quick check
+Limitations
+-----------
 
-Analyse two different images. Confirm that each report matches its displayed prediction and the scores are in descending order. Reopen the first photo, check that its result returns, then clear the history.
+- The classifier chooses among 21 classes. An unsupported crop can still receive a high score.
+- The colour check can flag yellow or brown leaves and can miss unrelated green objects.
+- A high score for one photo cannot establish the health of a whole plant. Confirm suspected disease with an agricultural specialist before choosing treatment.
 
-## Scope and credits
+Project credits
+---------------
 
-This dashboard adapts [Hia Kalita’s original project](https://github.com/hiakalita-77/Plant-Disease-Detection). The feature extraction, classifier, training work and model assets come from that project. This revision changes the interface and reporting. It does not retrain or independently benchmark the model.
-
-An unrelated image can still receive a high score. Confirm suspected disease with a local agricultural specialist before choosing treatment.
-
+[Himangshu Das](https://github.com/himangshu-22) maintains this dashboard and demo. It builds on the existing classification pipeline credited to Hia Kalita in the repository history.
