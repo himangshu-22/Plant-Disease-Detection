@@ -1,4 +1,4 @@
-"""Leaf screening demo, adapted from the Hia Kalita classifier in the repository history."""
+
 import json
 import os
 from hashlib import sha256
